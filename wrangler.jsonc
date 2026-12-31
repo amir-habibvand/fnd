@@ -2,6 +2,7 @@
   "name": "fnd",
   "compatibility_date": "2026-12-31",
   "preview_urls": true,
+  "previews": {},
   "assets": { "directory": "./site" },
   "routes": [{ "pattern": "fnd.amirhabibvand.dev", "custom_domain": true }]
 }
