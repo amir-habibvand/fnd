@@ -7,7 +7,7 @@ class Fnd < Formula
   desc "Keyboard-first file search"
   homepage "https://github.com/amir-habibvand/fnd"
   url "https://github.com/amir-habibvand/fnd/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "83566cdf45ef3fcad23c43fb2bff6f4b4aa71111cfbff5633e3077e692e754ab"
   license "GPL-3.0-only"
   head "https://github.com/amir-habibvand/fnd.git", branch: "main"
 
