@@ -4,7 +4,7 @@ Write what changed below "Unreleased". The release workflow turns it into the no
 
 ## Unreleased
 
-- Homebrew installs a ready-made build on macOS 15 and later, so you no longer wait for it to compile.
+- Homebrew installs a ready-made build on Macs with Apple silicon and macOS 15 or later, so you no longer wait for it to compile.
 - Searching no longer stops working when a file name goes on with a letter such as "ب", "é" or "–" right after what you typed.
 - With a mistake in the settings file, Fnd starts with the default settings and says what is wrong. It did not start before.
 
