@@ -167,7 +167,12 @@ pub fn main() -> Result<i32> {
     let cli = Cli::parse();
     let Some(command) = cli.command else { return find(&cli) };
     match command {
-        Cmd::Start => open(&["-g"])?,
+        Cmd::Start => {
+            open(&["-g"])?;
+            if let (_, Some(p)) = Config::load_or_default() {
+                eprintln!("fnd: {p}");
+            }
+        }
         // A second copy of the app is not started; the running one gets a message to show its window.
         Cmd::Open => open(&[])?,
         Cmd::Settings => {

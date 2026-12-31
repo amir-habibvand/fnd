@@ -103,7 +103,7 @@ fn rank(q: &Query, f: &Folder, e: &Entry) -> Option<u32> {
         let rest = &name[at + whole.len()..];
         return Some(match at {
             0 if rest.is_empty() => 8,
-            0 if !rest[1..].contains('.') && rest.starts_with('.') => 7,
+            0 if rest.strip_prefix('.').is_some_and(|ending| !ending.contains('.')) => 7,
             0 => 6,
             _ if starts_word(e, at) => 5,
             _ => 4,
@@ -178,5 +178,8 @@ mod tests {
         assert_eq!(find(&["كتاب.txt"], "کتاب"), ["كتاب.txt"]);
         assert_eq!(find(&["img_12.png", "img_x.png"], "/img_\\d+/"), ["img_12.png"]);
         assert_eq!(find(&["Aİé.txt", "éa.txt"], "a").len(), 2);
+        // The letter after the match can take more than one byte.
+        assert_eq!(find(&["کتابخانه.pdf", "کتاب.pdf"], "کتاب"), ["کتاب.pdf", "کتابخانه.pdf"]);
+        assert_eq!(find(&["report–2026.pdf", "report.pdf"], "report"), ["report.pdf", "report–2026.pdf"]);
     }
 }

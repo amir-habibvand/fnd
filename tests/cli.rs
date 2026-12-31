@@ -64,6 +64,19 @@ fn changes_settings() {
     assert_eq!(login.stdout, b"off\n");
 }
 
+/// Needs a desktop session.
+#[test]
+fn the_app_starts_with_broken_settings() {
+    let t = tempfile::tempdir().unwrap();
+    fs::create_dir(t.path().join("settings")).unwrap();
+    fs::write(t.path().join("settings/config.toml"), "oops = 1").unwrap();
+    // A home folder of its own, because the default is to search all of it.
+    let mut c = Command::new(env!("CARGO_BIN_EXE_fnd"));
+    c.arg("app").env("HOME", t.path()).env("FND_DIR", t.path().join("settings")).env("FND_SNAPSHOT", t.path().join("window.png"));
+    let out = c.output().unwrap();
+    assert!(out.status.success() && t.path().join("window.png").exists(), "{out:?}");
+}
+
 #[test]
 fn installs_and_removes_the_skill() {
     let home = tempfile::tempdir().unwrap();

@@ -151,6 +151,14 @@ impl Config {
         toml::from_str(&std::fs::read_to_string(&path)?).with_context(|| format!("cannot read {}", path.display()))
     }
 
+    /// The settings, or the defaults and what is wrong if the file cannot be used.
+    pub fn load_or_default() -> (Config, Option<String>) {
+        match Config::load() {
+            Ok(c) => (c, None),
+            Err(e) => (Config::default(), Some(format!("Using default settings: {e:#}"))),
+        }
+    }
+
     /// Catches values that are valid TOML but would break something.
     fn check(&self) -> Result<()> {
         use global_hotkey::hotkey::HotKey;

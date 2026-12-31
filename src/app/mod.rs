@@ -62,6 +62,8 @@ struct Reading {
 pub struct State {
     config: RefCell<Config>,
     config_time: Cell<Option<SystemTime>>,
+    /// Why the settings file could not be used at the start.
+    problem: Option<String>,
     index: RefCell<Shared>,
     worker: Worker,
     watching: RefCell<Option<watch::Handle>>,
@@ -313,8 +315,9 @@ pub fn run() -> Result<()> {
     }
     lock.set_len(0)?;
     write!(lock, "{}", std::process::id())?;
-    let config = Config::load()?;
+    let (config, problem) = Config::load_or_default();
     let state = State {
+        problem,
         worker: Worker::new(),
         tree: Cell::new(config.tree),
         config: RefCell::new(config),
@@ -397,6 +400,9 @@ impl Delegate {
         self.icon("doc.text.magnifyingglass", "Fnd");
         if let Err(e) = self.register_hotkey() {
             self.report(&format!("The hotkey does not work: {e:#}"));
+        }
+        if let Some(p) = &s.problem {
+            self.report(p);
         }
         let timer = unsafe { NSTimer::timerWithTimeInterval_target_selector_userInfo_repeats(POLL, self, sel!(tick:), None, true) };
         // Lets macOS combine it with other work, which saves energy.
