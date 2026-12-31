@@ -1,0 +1,41 @@
+[package]
+name = "fnd"
+version = "0.1.0"
+edition = "2024"
+description = "A keyboard-first file search for macOS"
+license = "GPL-3.0-only"
+repository = "https://github.com/amir-habibvand/fnd"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+block2 = "0.6.2"
+chrono = "0.4.46"
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6.12"
+dispatch2 = "0.3.1"
+global-hotkey = "0.11.0"
+libc = "0.2.192"
+notify = "9.0.1"
+nucleo-matcher = "0.3.1"
+objc2 = "0.6.5"
+objc2-app-kit = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-pdf-kit = "0.3.2"
+objc2-quick-look-thumbnailing = "0.3.2"
+objc2-vision = "0.3.2"
+rayon = "1.12.0"
+regex = "1.13.2"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+toml = "1.2.3"
+toml_edit = { version = "0.25.22", features = ["serde"] }
+unicode-normalization = "0.1.26"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[dev-dependencies]
+tempfile = "3.27.0"

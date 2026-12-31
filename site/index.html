@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fnd: a keyboard-first file search for Mac</title>
+<meta name="description" content="Fnd finds files on your Mac by name, or by the text inside notes, code, PDFs and screenshots. Free and open source.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://fnd.amirhabibvand.dev/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fnd: a keyboard-first file search for Mac">
+<meta property="og:description" content="Finds your files by name, or by the text inside them.">
+<meta property="og:url" content="https://fnd.amirhabibvand.dev/">
+<meta property="og:image" content="https://fnd.amirhabibvand.dev/dark.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="/"><img src="icon.png" alt="" width="36" height="36">Fnd</a>
+  <a href="https://github.com/amir-habibvand/fnd">Source on GitHub</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Your files, a few keystrokes away.</h1>
+    <p class="lead">Fnd is a file search for Mac. It finds files by name as you type, and looks inside them when the name won’t come to mind.</p>
+    <ol class="steps">
+      <li><span class="keys"><kbd aria-label="Control">⌃</kbd><kbd aria-label="Shift">⇧</kbd><kbd>F</kbd></span> Open it anywhere</li>
+      <li><span class="keys"><kbd class="wide">a few letters</kbd></span> Find the file</li>
+      <li><span class="keys"><kbd aria-label="Return">↩</kbd></span> Open it</li>
+    </ol>
+    <picture>
+      <source srcset="dark.png" media="(prefers-color-scheme: dark)">
+      <img class="shot" src="light.png" width="1760" height="1040" alt="The Fnd window: files whose name contains Lisbon on the left, and a preview of the selected picture on the right.">
+    </picture>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install</h2>
+    <p>With <a href="https://brew.sh">Homebrew</a>, on macOS 14 or later:</p>
+    <div class="command">
+      <pre><code id="command">brew install amir-habibvand/tap/fnd
+fnd start</code></pre>
+      <button type="button" id="copy" hidden>Copy</button>
+    </div>
+    <p class="small">Homebrew builds Fnd from source, so the first install takes a few minutes. macOS asks before Fnd may look into folders such as Documents. Allow Full Disk Access in Fnd’s menu to be asked only once.</p>
+  </section>
+
+  <section class="wrap">
+    <h2>Three places to look</h2>
+    <p>Press <strong>Tab</strong> to switch between them.</p>
+    <dl class="grid">
+      <div><dt>Names</dt><dd>Type words in any order. The best match comes first, then the most recent file.</dd></div>
+      <div><dt>Contents</dt><dd>Finds words inside notes, code and other text files, and shows the line.</dd></div>
+      <div><dt>PDFs and images</dt><dd>Finds words in scans, photos and screenshots too. Fnd reads them only when you ask.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Made for daily use</h2>
+    <dl class="grid">
+      <div><dt>A tree when you want it</dt><dd>See results in their folders, or walk through your folders with the arrow keys.</dd></div>
+      <div><dt>Previews</dt><dd>Text, pictures, PDFs and videos, next to the list.</dd></div>
+      <div><dt>Filters</dt><dd>Narrow it down with <code>ext:pdf</code>, <code>in:projects</code> or <code>kind:image</code>.</dd></div>
+      <div><dt>Always up to date</dt><dd>New, moved and deleted files show up right away.</dd></div>
+      <div><dt>Less noise</dt><dd>Leaves out system folders, build folders and <code>node_modules</code>. You choose what else.</dd></div>
+      <div><dt>Forgiving</dt><dd>Accents and capitals don’t matter, and Persian is found in either spelling.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <h2>Private by design</h2>
+    <ul class="list">
+      <li><strong>No account, no network.</strong> Fnd never connects to anything.</li>
+      <li><strong>No copy of your text files.</strong> They are read when you search, and the list of names is kept in memory only.</li>
+      <li><strong>PDFs and images only when you ask.</strong> Your Mac does the reading. The text is then kept, unencrypted, in a file that only your user account can open. One button deletes it.</li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>At home in the terminal</h2>
+    <p>The <code>fnd</code> command searches the same places.</p>
+    <pre class="term"><code><span># by name</span>
+fnd invoice march
+
+<span># by what is inside</span>
+fnd -c "book hotel" in:documents
+
+<span># read some PDFs, then search them</span>
+fnd read in:apartment
+fnd -d "notice period"</code></pre>
+  </section>
+
+  <section class="wrap" id="agents">
+    <h2>Works with AI agents</h2>
+    <p>Say “check the notice period in my lease”, and Claude Code, Codex, Cursor or another agent that can run commands finds the file with <code>fnd</code>. This skill teaches them how:</p>
+    <pre class="term"><code>fnd skill install</code></pre>
+    <p class="small">The command shows an agent only files that macOS lets your terminal open. What an agent reads from them is sent to the AI service behind it.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Fnd is made by <a href="https://amirhabibvand.dev/">Amir Habibvand</a>.</p>
+  <p>Free software under the <a href="https://github.com/amir-habibvand/fnd/blob/main/LICENSE">GPL-3.0</a>. Found a problem? <a href="https://github.com/amir-habibvand/fnd/issues">Report it</a>.</p>
+  <p>Like my open-source work? <a href="https://github.com/sponsors/amir-habibvand">Sponsor me on GitHub</a>.</p>
+  <p>This page sets no cookies and tracks nothing.</p>
+</footer>
+<script src="copy.js"></script>
+</body>
+</html>

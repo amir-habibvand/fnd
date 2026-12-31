@@ -1,0 +1,21 @@
+# Fnd settings. Changes apply immediately. The settings window (⌘,) edits this file too.
+
+# Opens the search window.
+hotkey = "ctrl+shift+f"
+
+# Show results as a tree of folders instead of a list. ⌘T switches in the window.
+tree = false
+
+# Where to search. Add other disks or folders here, such as "~/Library/CloudStorage"
+# for Google Drive and Dropbox, or "~/.config".
+folders = ["~", "/Applications", "~/Library/Mobile Documents/com~apple~CloudDocs"]
+
+# Folders to leave out: a name leaves out every folder called that, a path only that one.
+# Build folders marked with a CACHEDIR.TAG file, such as Rust's "target", are always left out.
+skip = ["~/Library", "node_modules", "__pycache__"]
+
+# Look inside folders whose name starts with a dot.
+hidden = false
+
+# Files larger than this many megabytes are found by name but not searched inside.
+max_file_mb = 5
