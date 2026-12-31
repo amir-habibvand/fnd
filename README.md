@@ -16,6 +16,8 @@ brew install amir-habibvand/tap/fnd
 fnd start
 ```
 
+Homebrew installs a ready-made build on macOS 15 and later. On macOS 14, it builds Fnd from source, which takes a few minutes.
+
 Or build it yourself with Rust and Apple's command line tools: `scripts/bundle.sh`, then move `dist/Fnd.app` to Applications.
 
 To search everything without questions from macOS, choose **Allow Full Disk Access…** in Fnd's menu bar icon and turn Fnd on. Restart Fnd afterwards. Fnd has no Apple certificate, so macOS can forget that permission after an upgrade. If files are missing, remove Fnd from that list and add it again.
